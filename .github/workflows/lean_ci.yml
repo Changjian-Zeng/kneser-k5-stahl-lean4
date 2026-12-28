@@ -1,0 +1,69 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    name: Build and audit K5Stahl
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Fetch imported Mathlib modules and their dependencies
+        run: |
+          lake exe cache get \
+            Mathlib.Algebra.Field.Rat \
+            Mathlib.Algebra.Order.BigOperators.Ring.Finset \
+            Mathlib.Analysis.Normed.Group.Constructions \
+            Mathlib.Analysis.Normed.Group.Continuity \
+            Mathlib.Analysis.Normed.Group.Real \
+            Mathlib.Analysis.Normed.Module.FiniteDimension \
+            Mathlib.Combinatorics.Hall.Finite \
+            Mathlib.Combinatorics.SetFamily.Intersecting \
+            Mathlib.Combinatorics.SetFamily.KruskalKatona \
+            Mathlib.Data.Fin.Tuple.Basic \
+            Mathlib.Data.Finset.Lattice.Fold \
+            Mathlib.Data.Finset.Max \
+            Mathlib.Data.Fintype.Perm \
+            Mathlib.Data.Nat.Choose.Basic \
+            Mathlib.LinearAlgebra.Dimension.DivisionRing \
+            Mathlib.LinearAlgebra.Dimension.Finite \
+            Mathlib.LinearAlgebra.Eigenspace.Minpoly \
+            Mathlib.LinearAlgebra.Matrix.ToLin \
+            Mathlib.Tactic.DeriveFintype \
+            Mathlib.Tactic.IntervalCases \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.NormNum \
+            Mathlib.Tactic.Positivity \
+            Mathlib.Tactic.Ring \
+            Mathlib.Topology.Algebra.Ring.Real \
+            Mathlib.Topology.Order.Compact
+
+      - name: Build all 143 Lean 4 modules
+        env:
+          LEAN_NUM_THREADS: "2"
+        run: lake build
+
+      - name: Source token scan, interface checks, and 78 named axiom reports
+        run: python3 -B scripts/audit.py
+
+      - name: Full 143-module transitive constant and axiom inspection
+        run: python3 -B scripts/inspect_modules.py
+
+      - name: Fresh Lean kernel replay of root import K5
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: lake env leanchecker --fresh -v K5

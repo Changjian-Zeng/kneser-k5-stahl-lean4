@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the formalization."
+type: software
+title: "Weighted multicoloring of five-uniform Kneser graphs in Lean 4"
+authors:
+  - family-names: Zeng
+    given-names: Changjian
+    orcid: "https://orcid.org/0009-0002-4480-3801"
+license: Apache-2.0
