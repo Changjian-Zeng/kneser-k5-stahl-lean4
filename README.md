@@ -3,6 +3,8 @@
 Changjian Zeng · [ORCID 0009-0002-4480-3801](https://orcid.org/0009-0002-4480-3801) · [Citation](CITATION.cff) · [Apache 2.0](LICENSE)
 
 [![Lean 4 CI](https://github.com/Changjian-Zeng/kneser-k5-stahl-lean4/actions/workflows/lean_ci.yml/badge.svg?branch=main)](https://github.com/Changjian-Zeng/kneser-k5-stahl-lean4/actions/workflows/lean_ci.yml)
+[![Paper DOI 10.5281/zenodo.25734438](https://img.shields.io/badge/Paper_DOI-10.5281%2Fzenodo.25734438-0077B6)](https://doi.org/10.5281/zenodo.25734438)
+[![Software DOI 10.5281/zenodo.25734408](https://img.shields.io/badge/Software_DOI-10.5281%2Fzenodo.25734408-087F68)](https://doi.org/10.5281/zenodo.25734408)
 
 **Four residue classes are proved for every $n\ge10$.** For $q\ge1$ and $0\le r\le3$, the [constant-multiplicity theorem](K5/Main.lean#L78) gives
 
